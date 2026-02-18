@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  google-bot:
+    build: .
+    container_name: google_sheets_bot
+    restart: always
+    # Берем настройки (токены) из файла .env
+    env_file:
+      - .env
+    # Самое важное: пробрасываем секретный ключ внутрь контейнера
+    volumes:
+      - ./service_key.json:/app/service_key.json
